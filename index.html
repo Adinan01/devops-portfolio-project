@@ -1,1105 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<title>Muhammad Adhinan | DevOps Engineer Portfolio</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Adhinan | Junior DevOps Engineer and Cloud Engineer</title>
+<meta name="description" content="Portfolio of Muhammad Adhinan, a junior DevOps and Cloud engineer from Kerala, India. Projects with AWS, Docker, Kubernetes, Jenkins, Terraform and Ansible.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root{
---bg:#080d19;
---panel:#101a2b;
---panel2:#142238;
---text:#f4f7fb;
---muted:#9aa9bd;
---cyan:#55e6d0;
---blue:#70a7ff;
---line:rgba(173,197,228,.15);
---glow:rgba(85,230,208,.16)
-}
-
-*{box-sizing:border-box}
+:root{--bg:#14152a;--bg2:#191a33;--ink:#f3efe6;--muted:#a9a8c2;--amber:#ffb454;--teal:#5eead4;--panel:#1d1e3a;--line:#34365c}
+*{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font-family:Manrope,Arial,sans-serif;
-overflow:hidden
-}
-
-body:before{
-content:"";
-position:fixed;
-inset:0;
-pointer-events:none;
-background:
-radial-gradient(ellipse at 80% 15%,rgba(47,105,170,.18),transparent 36%),
-radial-gradient(ellipse at 10% 90%,rgba(28,181,160,.09),transparent 35%);
-z-index:-1
-}
-
-a{color:inherit;text-decoration:none}
-.mono,.eyebrow,.tag,.slide-count{font-family:"DM Mono",monospace}
-
-.topbar{
-position:fixed;
-z-index:20;
-top:0;
-left:0;
-right:0;
-height:76px;
-padding:0 6vw;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid var(--line);
-background:rgba(8,13,25,.78);
-backdrop-filter:blur(18px)
-}
-
-.brand{font-weight:800;letter-spacing:.02em}
-.brand span{color:var(--cyan)}
-
-.top-right{
-display:flex;
-align-items:center;
-gap:20px;
-color:var(--muted);
-font-size:12px
-}
-
-.status{display:flex;align-items:center;gap:8px}
-
-.dot{
-width:7px;
-height:7px;
-background:var(--cyan);
-border-radius:50%;
-box-shadow:0 0 12px var(--cyan)
-}
-
-.progress{
-position:fixed;
-z-index:25;
-top:75px;
-left:0;
-height:2px;
-background:var(--cyan);
-width:0;
-transition:width .35s
-}
-
-.deck{height:100vh;position:relative}
-
-.slide{
-position:absolute;
-inset:0;
-padding:116px 8vw 90px;
-display:flex;
-align-items:center;
-opacity:0;
-visibility:hidden;
-transform:translateX(35px) scale(.99);
-transition:opacity .45s,transform .45s,visibility .45s;
-overflow-y:auto
-}
-
-.slide.active{
-opacity:1;
-visibility:visible;
-transform:translateX(0) scale(1);
-z-index:2
-}
-
-.inner{width:min(1160px,100%);margin:auto}
-
-.eyebrow{
-font-size:11px;
-letter-spacing:.18em;
-text-transform:uppercase;
-color:var(--cyan);
-margin-bottom:22px
-}
-
-.eyebrow:before{
-content:"";
-display:inline-block;
-width:25px;
-height:1px;
-background:var(--cyan);
-vertical-align:middle;
-margin-right:12px
-}
-
-h1,h2,h3,p{margin-top:0}
-
-h1{
-font-size:clamp(48px,7.3vw,100px);
-line-height:.99;
-letter-spacing:-.065em;
-margin-bottom:24px
-}
-
-h1 em{font-style:normal;color:var(--cyan)}
-
-h2{
-font-size:clamp(34px,5vw,58px);
-letter-spacing:-.055em;
-line-height:1.05;
-margin-bottom:18px
-}
-
-h3{font-size:19px;margin-bottom:10px}
-
-.lead{
-font-size:clamp(16px,1.8vw,20px);
-line-height:1.75;
-color:var(--muted);
-max-width:680px
-}
-
-.muted{color:var(--muted);line-height:1.75}
-
-.hero-grid{
-display:grid;
-grid-template-columns:1.25fr .75fr;
-gap:55px;
-align-items:center
-}
-
-.hero-actions{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-margin-top:32px
-}
-
-.btn{
-display:inline-flex;
-align-items:center;
-gap:10px;
-padding:14px 19px;
-border-radius:8px;
-border:1px solid var(--line);
-font-size:13px;
-font-weight:700;
-transition:.2s
-}
-
-.btn.primary{
-background:var(--cyan);
-color:#07131b;
-border-color:var(--cyan)
-}
-
-.btn:hover{
-transform:translateY(-3px);
-box-shadow:0 10px 30px var(--glow)
-}
-
-.terminal{
-background:linear-gradient(145deg,#14243a,#0c1422);
-border:1px solid rgba(135,177,224,.22);
-border-radius:16px;
-padding:22px;
-box-shadow:0 25px 80px rgba(0,0,0,.3);
-transform:rotate(1.5deg)
-}
-
-.term-head{
-display:flex;
-gap:7px;
-border-bottom:1px solid var(--line);
-padding-bottom:17px;
-margin-bottom:20px
-}
-
-.term-head i{
-width:8px;
-height:8px;
-border-radius:50%;
-background:#52657b
-}
-
-.term-line{
-font:12px/2 "DM Mono",monospace;
-color:#b4c5d9
-}
-
-.term-line b{color:var(--cyan);font-weight:400}
-.term-line span{color:#8ba1ba}
-
-.term-status{
-margin-top:18px;
-padding:12px;
-background:rgba(85,230,208,.08);
-border:1px solid rgba(85,230,208,.18);
-border-radius:8px;
-color:var(--cyan);
-font:11px "DM Mono",monospace
-}
-
-.grid2{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:18px
-}
-
-.grid3{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:16px
-}
-
-.card{
-background:linear-gradient(145deg,rgba(20,34,56,.92),rgba(13,23,39,.92));
-border:1px solid var(--line);
-border-radius:14px;
-padding:23px;
-min-width:0
-}
-
-.card p{
-color:var(--muted);
-font-size:13px;
-line-height:1.7;
-margin-bottom:0
-}
-
-.card-icon{
-width:38px;
-height:38px;
-border-radius:10px;
-background:rgba(85,230,208,.1);
-color:var(--cyan);
-display:grid;
-place-items:center;
-font-size:17px;
-margin-bottom:17px
-}
-
-.metric-row{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin-top:34px
-}
-
-.metric{
-border-top:1px solid var(--line);
-padding-top:15px
-}
-
-.metric strong{
-display:block;
-font-size:25px;
-letter-spacing:-.04em
-}
-
-.metric span{
-font:10px "DM Mono",monospace;
-color:var(--muted);
-text-transform:uppercase;
-letter-spacing:.1em
-}
-
-.skill-list{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-top:24px
-}
-
-.tag{
-font-size:11px;
-color:#c5d5e8;
-border:1px solid var(--line);
-background:rgba(18,33,53,.75);
-padding:10px 13px;
-border-radius:7px
-}
-
-.tag.highlight{
-color:var(--cyan);
-border-color:rgba(85,230,208,.35);
-background:rgba(85,230,208,.07)
-}
-
-.project-head{
-display:flex;
-justify-content:space-between;
-gap:20px;
-align-items:flex-start
-}
-
-.project-label{
-font:10px "DM Mono",monospace;
-color:var(--cyan);
-letter-spacing:.12em
-}
-
-.project-card{padding:28px}
-.project-card h3{font-size:22px}
-
-.project-card .tags{
-display:flex;
-flex-wrap:wrap;
-gap:7px;
-margin-top:18px
-}
-
-.project-card .tags span{
-font-size:10px;
-color:#a9bbd0;
-background:#1b2a40;
-padding:6px 9px;
-border-radius:5px
-}
-
-.flow{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:9px;
-margin-top:28px
-}
-
-.flow-step{
-position:relative;
-background:#122139;
-border:1px solid var(--line);
-border-radius:10px;
-padding:17px 12px;
-text-align:center
-}
-
-.flow-step b{
-display:block;
-color:var(--cyan);
-font:11px "DM Mono",monospace;
-margin-bottom:8px
-}
-
-.flow-step span{font-size:12px;font-weight:700}
-
-.flow-step small{
-display:block;
-color:var(--muted);
-font-size:10px;
-margin-top:7px
-}
-
-.arch{
-display:grid;
-grid-template-columns:1fr auto 1fr;
-gap:12px;
-align-items:center;
-margin-top:24px
-}
-
-.arch-box{
-padding:18px;
-border:1px solid var(--line);
-border-radius:12px;
-background:#101d30
-}
-
-.arch-box strong{
-display:block;
-color:var(--cyan);
-margin-bottom:8px
-}
-
-.arch-arrow{color:var(--cyan);font-size:23px}
-
-.timeline{
-border-left:1px solid rgba(85,230,208,.4);
-margin:25px 0 0 8px;
-padding-left:25px;
-display:grid;
-gap:20px
-}
-
-.timeline-item{position:relative}
-
-.timeline-item:before{
-content:"";
-position:absolute;
-left:-30px;
-top:5px;
-width:9px;
-height:9px;
-border-radius:50%;
-background:var(--cyan);
-box-shadow:0 0 12px var(--cyan)
-}
-
-.timeline-item strong{
-display:block;
-font-size:14px;
-margin-bottom:5px
-}
-
-.timeline-item p{
-margin:0;
-color:var(--muted);
-font-size:12px;
-line-height:1.6
-}
-
-.contact-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:35px;
-align-items:center
-}
-
-.contact-links{display:grid;gap:12px}
-
-.contact-link{
-padding:17px 18px;
-border:1px solid var(--line);
-border-radius:10px;
-background:rgba(17,30,49,.8);
-display:flex;
-justify-content:space-between;
-align-items:center;
-font-size:13px
-}
-
-.contact-link span{
-color:var(--cyan);
-font:11px "DM Mono",monospace
-}
-
-.controls{
-position:fixed;
-z-index:30;
-bottom:25px;
-left:50%;
-transform:translateX(-50%);
-display:flex;
-align-items:center;
-gap:15px;
-background:rgba(13,23,39,.88);
-border:1px solid var(--line);
-backdrop-filter:blur(14px);
-padding:9px 13px;
-border-radius:40px
-}
-
-.navbtn{
-width:34px;
-height:34px;
-border-radius:50%;
-border:1px solid var(--line);
-background:#17263c;
-color:white;
-cursor:pointer;
-font-size:18px
-}
-
-.navbtn:hover{
-border-color:var(--cyan);
-color:var(--cyan)
-}
-
-.dots{display:flex;gap:6px}
-
-.dots button{
-width:6px;
-height:6px;
-border:0;
-border-radius:10px;
-background:#52647a;
-padding:0;
-cursor:pointer;
-transition:.2s
-}
-
-.dots button.active{
-width:22px;
-background:var(--cyan)
-}
-
-.slide-count{
-font-size:10px;
-color:var(--muted);
-min-width:38px;
-text-align:center
-}
-
-.hint{
-position:fixed;
-right:6vw;
-bottom:34px;
-color:#71839b;
-font:10px "DM Mono",monospace;
-z-index:10
-}
-
-@media(max-width:800px){
-.topbar{height:64px;padding:0 6vw}
-.progress{top:63px}
-.top-right .status{display:none}
-.slide{
-padding:100px 7vw 90px;
-align-items:flex-start
-}
-.hero-grid,.contact-grid{
-grid-template-columns:1fr;
-gap:28px
-}
-.terminal{max-width:520px}
-.grid3{grid-template-columns:1fr 1fr}
-.flow{grid-template-columns:repeat(2,1fr)}
-.arch{grid-template-columns:1fr}
-.arch-arrow{
-transform:rotate(90deg);
-text-align:center
-}
-.hint{display:none}
-.metric-row{margin-top:20px}
-}
-
-@media(max-width:520px){
-.grid2,.grid3{grid-template-columns:1fr}
-.slide{padding-top:92px}
-.hero-grid{gap:25px}
-h1{font-size:53px}
-.terminal{padding:17px}
-.flow{grid-template-columns:1fr 1fr}
-.card{padding:19px}
-.top-right{font-size:10px}
-.metric strong{font-size:21px}
-}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);background:rgba(20,21,42,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(52,54,92,.6)}
+.logo{font:700 18px Unbounded,sans-serif;text-decoration:none;color:var(--amber)}
+.nav nav{display:flex;gap:clamp(12px,2.4vw,30px)}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);transition:color .2s}
+.nav nav a:hover{color:var(--ink)}
+#hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+#hero canvas{position:absolute;inset:0;touch-action:pan-y}
+.hero-copy{position:absolute;z-index:3;left:clamp(16px,4vw,48px);top:92px;max-width:520px;pointer-events:none}
+.hero-copy h1{font:700 clamp(30px,5vw,60px)/1.02 Unbounded,sans-serif;letter-spacing:-.03em}
+.hero-copy p{margin-top:12px;color:var(--amber);font-weight:600;font-size:clamp(16px,2vw,20px)}
+.cta{display:flex;gap:12px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--amber)}
+.btn.main{background:var(--amber);color:#14152a}
+.btn:hover{background:var(--teal);border-color:var(--teal);color:#14152a}
+.hint{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);color:var(--muted);font-size:14px;pointer-events:none;text-align:center;width:90%}
+.tag{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-50%);background:rgba(20,21,42,.82);color:var(--ink);border:1px solid var(--amber);border-radius:999px;padding:8px 16px;font:600 14px Figtree,sans-serif;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+.tag:hover{background:var(--amber);color:#14152a}
+#load{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);transition:opacity .8s}
+#load.gone{opacity:0;pointer-events:none}
+section.s{padding:clamp(64px,10vw,110px) clamp(16px,4vw,48px);scroll-margin-top:56px}
+section.s:nth-of-type(even){background:var(--bg2)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font:700 clamp(26px,3.4vw,40px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:32px}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
+.about p{font-size:18px;color:#d7d5e8;max-width:62ch}
+dl{display:grid;gap:14px}
+dt{color:var(--teal);font-weight:600;font-size:14px}
+dd{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:17px;margin-bottom:12px;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px;color:#d7d5e8}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+.proj:hover{border-color:var(--amber);transform:translateY(-3px)}
+.proj.feat{grid-column:1/-1;border-color:var(--amber)}
+.proj h3{font:700 20px/1.2 Unbounded,sans-serif;letter-spacing:-.01em}
+.proj .kind{color:var(--amber);font-size:14px;font-weight:600}
+.proj ul{padding-left:18px;color:#d7d5e8;font-size:15px}
+.proj li+li{margin-top:6px}
+.proj .chips{margin-top:auto;padding-top:6px}
+.proj a.link{color:var(--amber);font-weight:600;text-decoration:none}
+.proj a.link:hover{text-decoration:underline}
+.edu{display:grid;gap:18px}
+.edu .card{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.edu b{font-size:18px}
+.edu span{color:var(--muted)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.contact a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;transition:border-color .2s}
+.contact a:hover{border-color:var(--amber)}
+.contact small{display:block;color:var(--teal);font-weight:600;margin-bottom:4px}
+footer{padding:28px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:800px){.about{grid-template-columns:1fr}.nav nav a:nth-child(n+4){display:none}.hero-copy{top:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj{transition:none}}
 </style>
 </head>
-
 <body>
+<header class="nav"><a class="logo" href="#hero" aria-label="Back to top">MA</a>
+<nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></header>
 
-<header class="topbar">
-  <a class="brand" href="#" onclick="goTo(0);return false">ADHINAN<span>.</span></a>
-  <div class="top-right">
-    <div class="status"><i class="dot"></i> OPEN TO OPPORTUNITIES</div>
-    <span class="mono">DEVOPS / CLOUD</span>
-  </div>
-</header>
-
-<div class="progress" id="progress"></div>
-
-<main class="deck" id="deck">
-
-<!-- SLIDE 1: HOME -->
-<section class="slide active">
- <div class="inner hero-grid">
-  <div>
-   <div class="eyebrow">DEVOPS ENGINEER PORTFOLIO · 2026</div>
-   <h1>Building.<br><em>Automating.</em><br>Deploying.</h1>
-
-   <p class="lead">
-   Hi, I'm <strong style="color:#fff">Muhammad Adhinan</strong> —
-   an aspiring DevOps Engineer focused on cloud infrastructure,
-   CI/CD automation, containerization and reliable deployments.
-   </p>
-
-   <div class="hero-actions">
-    <a class="btn primary" href="https://github.com/Adinan01" target="_blank" rel="noreferrer">Explore GitHub ↗</a>
-    <a class="btn" href="mailto:your-email@example.com">Contact me ↗</a>
-   </div>
-
-   <div class="metric-row">
-    <div class="metric"><strong>Cloud</strong><span>AWS & EC2</span></div>
-    <div class="metric"><strong>CI/CD</strong><span>Build to deploy</span></div>
-    <div class="metric"><strong>Observe</strong><span>Metrics & dashboards</span></div>
-   </div>
-  </div>
-
-  <div class="terminal">
-   <div class="term-head"><i></i><i></i><i></i></div>
-   <div class="term-line"><span>adinan@devops:~$</span> whoami</div>
-   <div class="term-line"><b> Muhammad Adhinan</b></div>
-   <div class="term-line"><span>adinan@devops:~$</span> cat focus.txt</div>
-   <div class="term-line">Cloud infrastructure</div>
-   <div class="term-line">Automation & deployment</div>
-   <div class="term-line">Monitoring & reliability</div>
-   <div class="term-line"><span>adinan@devops:~$</span> systemctl status career</div>
-   <div class="term-status">● ACTIVE — learning, building, improving</div>
-  </div>
- </div>
+<section id="hero" aria-label="Introduction">
+<div id="load">Loading 3D scene…</div>
+<div class="hero-copy"><h1>Muhammad Adhinan</h1><p>Junior DevOps Engineer | Cloud Engineer</p>
+<div class="cta"><a class="btn main" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div></div>
+<button class="tag" data-go="projects">Projects</button>
+<button class="tag" data-go="skills">Skills</button>
+<button class="tag" data-go="github">GitHub</button>
+<button class="tag" data-go="linkedin">LinkedIn</button>
+<div class="hint">Move your mouse to look around. Click the monitor, notebook or blocks.</div>
 </section>
 
-<!-- SLIDE 2: ABOUT -->
-<section class="slide">
- <div class="inner">
-  <div class="eyebrow">01 / ABOUT</div>
-  <h2>Curious by nature.<br><em style="color:var(--cyan)">Engineer in progress.</em></h2>
+<main>
+<section class="s" id="about"><div class="wrap"><h2>About</h2><div class="about">
+<p>Entry-level DevOps and Cloud Engineer with a B.A. in Economics (2026) and strong hands-on practice in Linux, AWS, Git, Jenkins, Docker, Kubernetes, Terraform and Ansible. I have built multiple end-to-end DevOps projects covering CI/CD pipelines, container deployment, infrastructure as code, configuration management and monitoring with Prometheus and Grafana.</p>
+<dl><div><dt>Based in</dt><dd>Kerala, India</dd></div><div><dt>Looking for</dt><dd>Junior DevOps Engineer, DevOps Intern or Cloud Engineer roles</dd></div><div><dt>Currently</dt><dd>DevOps training at Zoople Technologies, Calicut</dd></div></dl>
+</div></div></section>
 
-  <div class="grid2" style="margin-top:28px">
-   <div class="card">
-    <div class="card-icon">⌘</div>
-    <h3>What I do</h3>
-    <p>I build practical projects around Linux administration, AWS infrastructure, CI/CD pipelines, Docker containers, Kubernetes deployments and monitoring.</p>
-   </div>
+<section class="s" id="skills"><div class="wrap"><h2>Technical skills</h2><div class="grid"><div class="card"><h3>Cloud</h3><div class="chips"><span>AWS</span><span>EC2</span><span>IAM</span><span>Vercel</span></div></div><div class="card"><h3>Infrastructure as Code</h3><div class="chips"><span>Terraform</span><span>HCL</span><span>Ansible</span><span>YAML</span></div></div><div class="card"><h3>CI/CD</h3><div class="chips"><span>Jenkins</span><span>Argo CD</span><span>Build automation</span><span>Pipeline configuration</span><span>Deployment automation</span></div></div><div class="card"><h3>Containers and orchestration</h3><div class="chips"><span>Docker</span><span>Docker Hub</span><span>Kubernetes</span><span>Helm</span><span>Deployments</span><span>NodePort Services</span><span>StatefulSets</span><span>PV and PVC</span><span>Ingress</span><span>Liveness and readiness probes</span><span>HPA</span></div></div><div class="card"><h3>Monitoring</h3><div class="chips"><span>Prometheus</span><span>Grafana</span><span>Node Exporter</span></div></div><div class="card"><h3>Version control</h3><div class="chips"><span>Git</span><span>GitHub</span></div></div><div class="card"><h3>Operating systems</h3><div class="chips"><span>Linux</span><span>Ubuntu</span><span>CLI</span><span>System administration</span></div></div><div class="card"><h3>Networking</h3><div class="chips"><span>IP addressing</span><span>Ports</span><span>Service connectivity</span><span>TCP/IP fundamentals</span></div></div><div class="card"><h3>Web servers and tools</h3><div class="chips"><span>NGINX</span><span>Apache</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>VS Code</span></div></div></div></div></section>
 
-   <div class="card">
-    <div class="card-icon">◎</div>
-    <h3>How I work</h3>
-    <p>I learn by building, testing, troubleshooting and documenting. My focus is understanding how applications move from source code to a deployed and monitored service.</p>
-   </div>
-  </div>
+<section class="s" id="projects"><div class="wrap"><h2>Projects</h2><div class="projects"><article class="proj feat"><div class="kind">Docker, Kubernetes, Helm, Terraform, Ansible</div><h3>End-to-End DevOps Project</h3><ul><li>Containerized a Node.js app with Docker, pushed it to Docker Hub, and ran it on AWS EC2.</li><li>Deployed the application on Kubernetes and packaged the release as a Helm chart.</li><li>Set up Prometheus and Grafana dashboards to monitor application and system metrics.</li><li>Provisioned an EC2 instance, security group and key pair with Terraform, and configured it with an Ansible playbook.</li></ul><div class="chips"><span>Docker</span><span>Jenkins</span><span>Kubernetes</span><span>Helm</span><span>Prometheus</span><span>Grafana</span><span>Terraform</span><span>Ansible</span><span>AWS EC2</span></div><a class="link" href="https://github.com/Adinan01/end-to-end" target="_blank" rel="noopener">View on GitHub</a></article><article class="proj "><div class="kind">AWS project</div><h3>FreshCart Cloud Reliability Platform</h3><ul><li>Hosted the platform on an AWS EC2 Linux server and containerized it with Docker, publishing images to Docker Hub.</li><li>Deployed on Kubernetes with Persistent Volumes and Claims, liveness and readiness probes, and a Horizontal Pod Autoscaler.</li><li>Monitored application and cluster health with Prometheus and Grafana.</li></ul><div class="chips"><span>AWS EC2</span><span>Linux</span><span>Docker</span><span>Docker Hub</span><span>Jenkins</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span></div></article><article class="proj "><div class="kind">Configuration management</div><h3>Ansible Role for NGINX</h3><ul><li>Built a reusable Ansible role with tasks, handlers and variables to install and configure NGINX on Ubuntu AWS EC2 servers.</li><li>Automated deployment of a custom index.html page using Ansible playbooks.</li></ul><div class="chips"><span>Ansible</span><span>NGINX</span><span>Linux</span><span>Ubuntu</span><span>YAML</span><span>GitHub</span></div><a class="link" href="https://github.com/Adinan01/ansible-role-nginx" target="_blank" rel="noopener">View on GitHub</a></article><article class="proj "><div class="kind">Personal project</div><h3>DevOps Portfolio Website</h3><ul><li>Deployed a public DevOps portfolio website on Vercel with a Git-based release workflow.</li><li>Containerized the website with Docker and automated build and deployment with Jenkins CI/CD pipelines.</li></ul><div class="chips"><span>Git</span><span>GitHub</span><span>Jenkins</span><span>Docker</span><span>Vercel</span></div></article><article class="proj "><div class="kind">CI/CD project</div><h3>Royal Enfield Dealership Website</h3><ul><li>Developed a responsive dealership website with HTML, CSS and JavaScript for desktop and mobile layouts.</li><li>Built a Jenkins CI/CD pipeline with GitHub and packaged the app as a Docker container for repeatable deployment.</li></ul><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>GitHub</span><span>Jenkins</span><span>Docker</span></div></article><article class="proj "><div class="kind">Hands-on training</div><h3>Kubernetes Practical Labs</h3><ul><li>Deployed NGINX and Apache apps with Kubernetes Deployments, NodePort Services and Ingress routing.</li><li>Ran MySQL as a StatefulSet with Persistent Volumes and Claims; verified self-healing and data persistence by deleting pods.</li></ul><div class="chips"><span>Kubernetes</span><span>YAML</span><span>NGINX</span><span>Apache</span><span>MySQL</span></div><a class="link" href="https://github.com/Adinan01/kubernetes" target="_blank" rel="noopener">View on GitHub</a></article></div></div></section>
 
-  <div class="metric-row">
-   <div class="metric"><strong>2026</strong><span>Graduation year</span></div>
-   <div class="metric"><strong>BA</strong><span>Economics</span></div>
-   <div class="metric"><strong>India</strong><span>Based in</span></div>
-  </div>
+<section class="s" id="education"><div class="wrap"><h2>Education</h2><div class="edu">
+<div class="card"><div><b>DevOps Training</b><br><span>Zoople Technologies, Calicut, Kerala</span></div><span>Jul 2026 – Jan 2027 (in progress)</span></div>
+<div class="card"><div><b>Bachelor of Arts in Economics</b><br><span>NMSM Government College, Kalpetta, Kerala</span></div><span>2026</span></div>
+</div></div></section>
 
-  <p class="muted" style="margin-top:24px;font-size:13px">
-  NMSM Government College, Kalpetta · B.A. Economics
-  </p>
- </div>
-</section>
-
-<!-- SLIDE 3: SKILLS -->
-<section class="slide">
- <div class="inner">
-  <div class="eyebrow">02 / TECH STACK</div>
-  <h2>The tools behind<br><em style="color:var(--cyan)">the workflow.</em></h2>
-  <p class="lead">A growing toolkit for infrastructure, delivery and observability.</p>
-
-  <div class="grid3" style="margin-top:28px">
-
-   <div class="card">
-    <div class="card-icon">⌁</div>
-    <h3>Cloud & Linux</h3>
-    <p>Infrastructure, servers and operating-system fundamentals.</p>
-    <div class="skill-list">
-     <span class="tag highlight">AWS</span>
-     <span class="tag">EC2</span>
-     <span class="tag">Ubuntu</span>
-     <span class="tag">Linux</span>
-     <span class="tag">Networking</span>
-    </div>
-   </div>
-
-   <div class="card">
-    <div class="card-icon">⟳</div>
-    <h3>Build & Delivery</h3>
-    <p>Version control, pipeline automation and container workflows.</p>
-    <div class="skill-list">
-     <span class="tag">Git</span>
-     <span class="tag">GitHub</span>
-     <span class="tag">GitHub Actions</span>
-     <span class="tag">Jenkins</span>
-     <span class="tag highlight">Docker</span>
-    </div>
-   </div>
-
-   <div class="card">
-    <div class="card-icon">◫</div>
-    <h3>Orchestration & IaC</h3>
-    <p>Deployments, configuration management and infrastructure as code.</p>
-    <div class="skill-list">
-     <span class="tag">Kubernetes</span>
-     <span class="tag">Helm</span>
-     <span class="tag">Ansible</span>
-     <span class="tag">Terraform</span>
-     <span class="tag highlight">Argo CD · learning</span>
-    </div>
-   </div>
-
-   <div class="card">
-    <div class="card-icon">◉</div>
-    <h3>Monitoring</h3>
-    <p>Collecting system metrics and visualizing infrastructure health.</p>
-    <div class="skill-list">
-     <span class="tag">Prometheus</span>
-     <span class="tag">Grafana</span>
-     <span class="tag">Node Exporter</span>
-    </div>
-   </div>
-
-   <div class="card">
-    <div class="card-icon">⌘</div>
-    <h3>Web & Scripting</h3>
-    <p>Working knowledge for application packaging and automation.</p>
-    <div class="skill-list">
-     <span class="tag">HTML</span>
-     <span class="tag">Bash</span>
-     <span class="tag">Python basics</span>
-     <span class="tag">Nginx</span>
-    </div>
-   </div>
-
-   <div class="card">
-    <div class="card-icon">＋</div>
-    <h3>Next focus</h3>
-    <p>Deepening practical skills through end-to-end deployment projects.</p>
-    <div class="skill-list">
-     <span class="tag highlight">Argo CD</span>
-     <span class="tag">Security</span>
-     <span class="tag">Reliability</span>
-    </div>
-   </div>
-
-  </div>
- </div>
-</section>
-
-<!-- SLIDE 4: MAIN PROJECT -->
-<section class="slide">
- <div class="inner">
-  <div class="eyebrow">03 / FEATURED PROJECT</div>
-
-  <div class="project-head">
-   <div>
-    <h2>End-to-End DevOps<br><em style="color:var(--cyan)">Deployment & Monitoring</em></h2>
-    <p class="lead">A practical cloud deployment project: host a portfolio, package it into a container, then monitor server health using Prometheus and Grafana.</p>
-   </div>
-   <div class="project-label">PROJECT 01<br>DEPLOYMENT LAB</div>
-  </div>
-
-  <div class="grid2" style="margin-top:28px">
-   <div class="card project-card">
-    <div class="project-label">APPLICATION SERVER</div>
-    <h3>Deploy & containerize</h3>
-    <p>Provision an Ubuntu EC2 instance, host the portfolio with Nginx, build a Docker image, publish it to Docker Hub and run the container with host-to-container port mapping.</p>
-    <div class="tags">
-     <span>AWS EC2</span>
-     <span>Ubuntu</span>
-     <span>Nginx</span>
-     <span>Docker</span>
-     <span>Docker Hub</span>
-    </div>
-   </div>
-
-   <div class="card project-card">
-    <div class="project-label">OBSERVABILITY SERVER</div>
-    <h3>Collect & visualize</h3>
-    <p>Use a separate monitoring server. Node Exporter exposes system metrics, Prometheus scrapes them, and Grafana displays CPU, memory, disk and network usage.</p>
-    <div class="tags">
-     <span>Node Exporter</span>
-     <span>Prometheus</span>
-     <span>Grafana</span>
-     <span>Linux metrics</span>
-    </div>
-   </div>
-  </div>
-
-  <p class="muted" style="font-size:11px;margin-top:16px">
-  Project structure and workflow based on the uploaded “End-to-End DevOps Deployment and Monitoring” brief.
-  </p>
- </div>
-</section>
-
-<!-- SLIDE 5: PIPELINE -->
-<section class="slide">
- <div class="inner">
-  <div class="eyebrow">04 / DELIVERY PIPELINE</div>
-  <h2>From first server<br>to <em style="color:var(--cyan)">live deployment.</em></h2>
-  <p class="muted">The project brief organizes the work into five phases and 23 tasks.</p>
-
-  <div class="flow">
-   <div class="flow-step">
-    <b>PHASE 01</b>
-    <span>EC2 + Nginx</span>
-    <small>Provision & host</small>
-   </div>
-
-   <div class="flow-step">
-    <b>PHASE 02</b>
-    <span>Docker</span>
-    <small>Build, push & run</small>
-   </div>
-
-   <div class="flow-step">
-    <b>PHASE 03</b>
-    <span>Monitoring server</span>
-    <small>Prometheus + Grafana</small>
-   </div>
-
-   <div class="flow-step">
-    <b>PHASE 04</b>
-    <span>Node Exporter</span>
-    <small>Expose system metrics</small>
-   </div>
-
-   <div class="flow-step">
-    <b>PHASE 05</b>
-    <span>Dashboards</span>
-    <small>Visualize & verify</small>
-   </div>
-  </div>
-
-  <div class="arch">
-   <div class="arch-box">
-    <strong>Application EC2</strong>
-    <p class="muted" style="font-size:12px;margin:0">Portfolio container · Nginx · Node Exporter (:9100)</p>
-   </div>
-
-   <div class="arch-arrow">⇄</div>
-
-   <div class="arch-box">
-    <strong>Monitoring EC2</strong>
-    <p class="muted" style="font-size:12px;margin:0">Prometheus (:9090) · Grafana (:3000)</p>
-   </div>
-  </div>
-
-  <p class="muted" style="font-size:11px;margin-top:16px">
-  The architecture on page 3 of the project brief shows the two-server design and private-IP metrics scraping.
-  </p>
- </div>
-</section>
-
-<!-- SLIDE 6: MONITORING -->
-<section class="slide">
- <div class="inner">
-  <div class="eyebrow">05 / OBSERVABILITY</div>
-  <h2>Don't just deploy.<br><em style="color:var(--cyan)">Know what's happening.</em></h2>
-  <p class="lead">Monitoring turns server activity into information that can be inspected and acted on.</p>
-
-  <div class="grid2" style="margin-top:28px">
-   <div class="card">
-    <div class="card-icon">◴</div>
-    <h3>Prometheus</h3>
-    <p>Scrapes metrics from Node Exporter on the application server. The project brief verifies the target status as UP and checks CPU, memory and filesystem metrics.</p>
-   </div>
-
-   <div class="card">
-    <div class="card-icon">▥</div>
-    <h3>Grafana</h3>
-    <p>Uses Prometheus as a data source and presents a Node Exporter dashboard. The brief specifies importing dashboard ID 1860.</p>
-   </div>
-  </div>
-
-  <div class="grid3" style="margin-top:18px">
-   <div class="card">
-    <h3>CPU</h3>
-    <p>Observe processor utilization.</p>
-   </div>
-
-   <div class="card">
-    <h3>Memory</h3>
-    <p>Track used and available memory.</p>
-   </div>
-
-   <div class="card">
-    <h3>Disk & network</h3>
-    <p>Inspect filesystem capacity and network traffic.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- SLIDE 7: OTHER PROJECTS -->
-<section class="slide">
- <div class="inner">
-  <div class="eyebrow">06 / OTHER PROJECT WORK</div>
-  <h2>Learning through<br><em style="color:var(--cyan)">real builds.</em></h2>
-
-  <div class="grid2" style="margin-top:28px">
-   <div class="card project-card">
-    <div class="project-label">WEB + CI/CD</div>
-    <h3>Royal Enfield Website</h3>
-    <p>A motorcycle website project with a CI/CD deployment workflow using Jenkins and Docker.</p>
-    <div class="tags">
-     <span>HTML/CSS</span>
-     <span>Jenkins</span>
-     <span>Docker</span>
-    </div>
-   </div>
-
-   <div class="card project-card">
-    <div class="project-label">CONFIGURATION MANAGEMENT</div>
-    <h3>Ansible Nginx Role</h3>
-    <p>A reusable Ansible role to install and configure Nginx on Ubuntu/Debian systems, manage the service and deploy a custom web page.</p>
-    <div class="tags">
-     <span>Ansible</span>
-     <span>Nginx</span>
-     <span>Ubuntu</span>
-    </div>
-   </div>
-  </div>
-
-  <div class="card" style="margin-top:18px">
-   <div class="project-label">CODE REPOSITORY</div>
-   <h3>Explore project source</h3>
-   <p>Browse repositories, implementation notes and project updates on GitHub.</p>
-
-   <div class="hero-actions" style="margin-top:17px">
-    <a class="btn primary" href="https://github.com/Adinan01" target="_blank" rel="noreferrer">GitHub profile ↗</a>
-    <a class="btn" href="https://github.com/Adinan01/end-to-end" target="_blank" rel="noreferrer">End-to-end repo ↗</a>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- SLIDE 8: ROADMAP -->
-<section class="slide">
- <div class="inner">
-  <div class="eyebrow">07 / LEARNING ROADMAP</div>
-  <h2>Always improving.<br><em style="color:var(--cyan)">One layer at a time.</em></h2>
-
-  <div class="timeline">
-   <div class="timeline-item">
-    <strong>Linux · Git · GitHub</strong>
-    <p>Command line, version control and collaborative source management.</p>
-   </div>
-
-   <div class="timeline-item">
-    <strong>GitHub Actions · Jenkins · Docker</strong>
-    <p>Automated workflows, CI/CD pipelines and container packaging.</p>
-   </div>
-
-   <div class="timeline-item">
-    <strong>Kubernetes · Helm</strong>
-    <p>Container orchestration, deployment management and packaging.</p>
-   </div>
-
-   <div class="timeline-item">
-    <strong>Ansible · Terraform</strong>
-    <p>Configuration management and infrastructure as code.</p>
-   </div>
-
-   <div class="timeline-item">
-    <strong>Prometheus · Grafana · Argo CD</strong>
-    <p>Observability and GitOps. Argo CD is currently part of my learning roadmap.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- SLIDE 9: CONTACT -->
-<section class="slide">
- <div class="inner contact-grid">
-  <div>
-   <div class="eyebrow">08 / LET'S CONNECT</div>
-   <h2>Let's build<br><em style="color:var(--cyan)">something reliable.</em></h2>
-   <p class="lead">I'm interested in Junior DevOps Engineer and DevOps Intern opportunities where I can contribute, learn and grow through practical engineering work.</p>
-   <p class="muted" style="font-size:12px;margin-top:22px">Thank you for exploring my portfolio.</p>
-  </div>
-
-  <div class="contact-links">
-   <a class="contact-link" href="https://github.com/Adinan01" target="_blank" rel="noreferrer">
-    GitHub <span>VIEW PROFILE ↗</span>
-   </a>
-
-   <a class="contact-link" href="https://in.linkedin.com/in/muhammad-adhinan-5107283aa" target="_blank" rel="noreferrer">
-    LinkedIn <span>CONNECT ↗</span>
-   </a>
-
-   <a class="contact-link" href="mailto:your-email@example.com">
-    Email <span>REPLACE EMAIL ↗</span>
-   </a>
-
-   <div class="card">
-    <div class="project-label">MUHAMMAD ADHINAN</div>
-    <p style="margin-top:9px">
-    Aspiring DevOps Engineer<br>
-    Cloud · Automation · Observability
-    </p>
-   </div>
-  </div>
- </div>
-</section>
-
+<section class="s" id="contact"><div class="wrap"><h2>Contact</h2><div class="contact">
+<a href="mailto:muhammadadhinan1234@gmail.com"><small>Email</small>muhammadadhinan1234@gmail.com</a>
+<a href="tel:8289911702"><small>Phone</small>8289911702</a>
+<a href="https://github.com/Adinan01" target="_blank" rel="noopener"><small>GitHub</small>github.com/Adinan01</a>
+<a href="https://www.linkedin.com/in/muhammad-adhinan-5107283aa/" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/muhammad-adhinan</a>
+</div></div></section>
 </main>
+<footer>Muhammad Adhinan, Kerala, India</footer>
 
-<!-- SLIDE NAVIGATION -->
-<div class="controls">
- <button class="navbtn" id="prev" aria-label="Previous slide">‹</button>
- <div class="dots" id="dots"></div>
- <span class="slide-count" id="count">01 / 09</span>
- <button class="navbtn" id="next" aria-label="Next slide">›</button>
-</div>
-
-<div class="hint">USE ← → ARROW KEYS TO NAVIGATE</div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const slides = [...document.querySelectorAll('.slide')];
-const dots = document.getElementById('dots');
-const count = document.getElementById('count');
-const progress = document.getElementById('progress');
+const GITHUB='https://github.com/Adinan01';
+const LINKEDIN='https://www.linkedin.com/in/muhammad-adhinan-5107283aa/';
 
-let current = 0;
+(function(){
+if(typeof THREE==='undefined'){document.getElementById('load').textContent='Could not load the 3D library. Check your internet connection and reload.';return;}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+const hero=document.getElementById('hero');hero.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x14152a);
+scene.fog=new THREE.Fog(0x14152a,10,22);
+const camera=new THREE.PerspectiveCamera(42,1,.1,60);
 
-// Create slide indicator dots
-slides.forEach((_, i) => {
- const b = document.createElement('button');
- b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
- b.addEventListener('click', () => goTo(i));
- dots.appendChild(b);
-});
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:.05},o));
+function mesh(g,m,x=0,y=0,z=0,parent=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;parent.add(o);return o;}
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;t.needsUpdate=true;return {t,c,x};}
 
-// Change slide
-function goTo(index) {
- current = Math.max(0, Math.min(slides.length - 1, index));
+// Room
+mesh(new THREE.PlaneGeometry(40,20),mat(0x1b1c38),0,5,-3.2);
+const floor=mesh(new THREE.PlaneGeometry(40,30),mat(0x101126),0,-3.4,6);floor.rotation.x=-Math.PI/2;
+// Desk
+mesh(new THREE.BoxGeometry(10,.25,4),mat(0x7a4a32,{roughness:.5}),0,-.125,.2);
+[[-4.6,-1.6],[4.6,-1.6],[-4.6,1.8],[4.6,1.8]].forEach(p=>mesh(new THREE.BoxGeometry(.25,3.3,.25),mat(0x5a3626),p[0],-1.9,p[1]));
+mesh(new THREE.BoxGeometry(5,.02,1.9),mat(0x22233f,{roughness:.95}),0,.02,1.2); // desk mat
 
- slides.forEach((slide, i) => {
-  slide.classList.toggle('active', i === current);
- });
-
- [...dots.children].forEach((dot, i) => {
-  dot.classList.toggle('active', i === current);
- });
-
- count.textContent =
-  String(current + 1).padStart(2, '0') +
-  ' / ' +
-  String(slides.length).padStart(2, '0');
-
- progress.style.width =
-  ((current + 1) / slides.length * 100) + '%';
+// Monitor
+const mon=new THREE.Group();scene.add(mon);mon.userData.id='projects';
+mesh(new THREE.CylinderGeometry(.7,.8,.08,32),mat(0x2a2b44),0,.04,-.4,mon);
+mesh(new THREE.BoxGeometry(.18,1,.12),mat(0x2a2b44),0,.55,-.45,mon);
+mesh(new THREE.BoxGeometry(4,2.35,.14),mat(0x15162b,{roughness:.4}),0,1.95,-.5,mon);
+const screen=canvasTex(1024,600,()=>{});
+const scr=mesh(new THREE.PlaneGeometry(3.8,2.15),new THREE.MeshBasicMaterial({map:screen.t}),0,1.95,-.425,mon);
+scr.castShadow=false;
+const lines=['$ git push origin main','$ docker build -t devops-app .','$ kubectl get pods','NAME        READY   STATUS','myapp-7d9   1/1     Running','$ terraform apply','Apply complete! 3 added.','$ ansible-playbook site.yml'];
+function drawScreen(t){
+ const x=screen.x,w=1024,h=600;
+ const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#101a3a');g.addColorStop(1,'#0a0d1f');
+ x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.fillStyle='#5eead4';x.font='700 56px Unbounded, sans-serif';x.fillText('MUHAMMAD',50,110);x.fillText('ADHINAN',50,175);
+ x.fillStyle='#ffb454';x.font='600 28px Figtree, sans-serif';x.fillText('Junior DevOps | Cloud Engineer',54,222);
+ x.fillStyle='#8f93c4';x.font='24px monospace';
+ const n=Math.floor(t*1.2)%(lines.length+3);
+ for(let i=0;i<Math.min(n,lines.length);i++){x.fillStyle=lines[i][0]==='$'?'#5eead4':'#8f93c4';x.fillText(lines[i],54,290+i*34);}
+ if(Math.floor(t*2)%2===0){x.fillStyle='#ffb454';x.fillRect(54,290+Math.min(n,lines.length)*34-22,14,26);}
+ x.fillStyle='#8f93c4';x.font='600 22px Figtree, sans-serif';x.fillText('Click to view projects',w-300,h-34);
+ screen.t.needsUpdate=true;
 }
+drawScreen(0);
 
-// Previous and next buttons
-document.getElementById('prev').addEventListener('click', () => {
- goTo(current - 1);
-});
+// Keyboard
+const kb=new THREE.Group();scene.add(kb);
+mesh(new THREE.BoxGeometry(2.6,.12,.95),mat(0x1a1a2e),0,.12,1.45,kb);
+const keys=new THREE.InstancedMesh(new THREE.BoxGeometry(.15,.07,.15),mat(0xffffff),13*4);
+keys.castShadow=true;const m4=new THREE.Matrix4(),col=new THREE.Color();let ki=0;
+for(let r=0;r<4;r++)for(let c=0;c<13;c++){m4.setPosition(-1.1+c*.185,.22,1.2+r*.19);keys.setMatrixAt(ki,m4);keys.setColorAt(ki,col.set((r+c)%5===0?0x8b5cf6:0x0e0e1a));ki++;}
+kb.add(keys);
+// Mouse
+mesh(new THREE.SphereGeometry(.2,24,16).scale(1,.45,1.5),mat(0x1a1a2e),2.0,.2,1.45);
+// Mug
+const mug=new THREE.Group();scene.add(mug);mug.position.set(-2.3,0,1.2);
+mesh(new THREE.CylinderGeometry(.2,.18,.38,24),mat(0xf3efe6),0,.19,0,mug);
+mesh(new THREE.CylinderGeometry(.17,.17,.02,24),mat(0x3a1f10),0,.36,0,mug);
+const handle=mesh(new THREE.TorusGeometry(.1,.03,8,16),mat(0xf3efe6),.22,.2,0,mug);
+// steam
+const steam=[];for(let i=0;i<10;i++){const s=mesh(new THREE.SphereGeometry(.035,8,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.3}),0,.4,0,mug);s.castShadow=false;steam.push(s);}
+// Plant
+const plant=new THREE.Group();scene.add(plant);plant.position.set(3.8,0,-.7);
+mesh(new THREE.CylinderGeometry(.34,.26,.45,20),mat(0xe8e1d2),0,.22,0,plant);
+for(let i=0;i<9;i++){const a=i/9*Math.PI*2,l=mesh(new THREE.ConeGeometry(.1,.9,8),mat(0x2f8f5b),Math.sin(a)*.18,.85,Math.cos(a)*.18,plant);l.rotation.z=-Math.sin(a)*.5;l.rotation.x=Math.cos(a)*.5;}
+// Lamp
+const lamp=new THREE.Group();scene.add(lamp);lamp.position.set(-3.7,0,-.8);
+mesh(new THREE.CylinderGeometry(.35,.4,.1,24),mat(0x2a2b44),0,.05,0,lamp);
+const arm=mesh(new THREE.CylinderGeometry(.04,.04,1.6,8),mat(0x2a2b44),.25,.85,0,lamp);arm.rotation.z=-.25;
+const shade=mesh(new THREE.ConeGeometry(.4,.45,24,1,true),mat(0xffb454,{side:THREE.DoubleSide,emissive:0xff8a1f,emissiveIntensity:.5}),.65,1.7,0,lamp);shade.rotation.z=-.5;
+const lampLight=new THREE.PointLight(0xffa64d,1.1,9);lampLight.position.set(-3.0,1.5,-.6);lampLight.castShadow=true;scene.add(lampLight);
 
-document.getElementById('next').addEventListener('click', () => {
- goTo(current + 1);
-});
+// Hotspot: notebook
+const nb=new THREE.Group();scene.add(nb);nb.position.set(3.0,.04,1.1);nb.rotation.y=-.35;nb.userData.id='skills';
+const cover=canvasTex(256,340,(x,w,h)=>{x.fillStyle='#ffb454';x.fillRect(0,0,w,h);x.fillStyle='#14152a';x.font='700 30px Unbounded, sans-serif';x.fillText('ABOUT',24,70);x.fillText('AND',24,110);x.fillText('SKILLS',24,150);x.fillRect(24,190,w-48,4);x.font='600 18px Figtree, sans-serif';x.fillText('Linux · Docker · K8s',24,230);x.fillText('AWS · Terraform',24,258);});
+mesh(new THREE.BoxGeometry(1.2,.16,1.6),[mat(0xf3efe6),mat(0xf3efe6),new THREE.MeshStandardMaterial({map:cover.t,roughness:.6}),mat(0xf3efe6),mat(0xf3efe6),mat(0xf3efe6)],0,.08,0,nb);
 
-// Keyboard navigation
-document.addEventListener('keydown', e => {
- if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-  e.preventDefault();
-  goTo(current + 1);
+// Hotspot: GitHub & LinkedIn blocks
+function block(id,x,z,label,bg,fg,ry){
+ const g=new THREE.Group();g.position.set(x,.5,z);g.rotation.y=ry;g.userData.id=id;scene.add(g);
+ const t=canvasTex(256,256,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.font='700 '+(label.length>2?52:120)+'px Unbounded, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(label,w/2,h/2);});
+ const tm=new THREE.MeshStandardMaterial({map:t.t,roughness:.5});
+ mesh(new THREE.BoxGeometry(.9,.9,.9),[tm,tm,tm,tm,tm,tm],0,0,0,g);
+ return g;
+}
+const gh=block('github',-3.0,.6,'Git','#f3efe6','#14152a',.5);
+const li=block('linkedin',-2.5,1.6,'in','#5eead4','#14152a',-.3);
+gh.position.y=.45;li.position.y=.35;li.scale.setScalar(.8);
+
+// Dust
+const dg=new THREE.BufferGeometry(),N=140,pa=new Float32Array(N*3);
+for(let i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*14;pa[i*3+1]=Math.random()*5;pa[i*3+2]=(Math.random()-.5)*8;}
+dg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffd9a0,size:.03,transparent:true,opacity:.5}));scene.add(dust);
+
+// Lights
+scene.add(new THREE.AmbientLight(0x6670c0,.55));
+const key=new THREE.DirectionalLight(0xaab4ff,.45);key.position.set(3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-7,right:7,top:5,bottom:-3});scene.add(key);
+const screenLight=new THREE.PointLight(0x5eead4,.8,6);screenLight.position.set(0,2,1.2);scene.add(screenLight);
+
+// Camera states
+const wide=()=>innerWidth>800;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function target(view){
+ const s=wide()?1.4:0, up=wide()?0:-.9;
+ if(view==='projects')return{p:V(0,2.0,4.0),l:V(s,1.95+up*.4,0)};
+ if(view==='about')return{p:V(3.1+s*.3,2.6,3.9),l:V(3.0+s,.1+up*.3,1.0)};
+ return{p:V(0,2.6,wide()?7.8:10.5),l:V(0,1.2,0)};
+}
+let view=null,cur=target(null),camP=cur.p.clone(),camL=cur.l.clone();
+const mouse={x:0,y:0,sx:0,sy:0};
+addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*2-1;mouse.y=(e.clientY-r.top)/r.height*2-1;pointerNDC.set(mouse.x,-mouse.y);});
+
+// Interaction
+const tags={};document.querySelectorAll('.tag').forEach(b=>tags[b.dataset.go]=b);
+function go(id){
+ if(id==='github'){open(GITHUB,'_blank','noopener');return;}
+ if(id==='linkedin'){open(LINKEDIN,'_blank','noopener');return;}
+ document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth'});
+}
+Object.entries(tags).forEach(([id,b])=>b.onclick=()=>go(id));
+
+const ray=new THREE.Raycaster(),pointerNDC=new THREE.Vector2(9,9);let hovered=null;
+function rootOf(o){while(o&&!o.userData.id)o=o.parent;return o;}
+renderer.domElement.addEventListener('click',()=>{if(hovered&&!view)go(hovered.userData.id);});
+
+function resize(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+const tmp=new THREE.Vector3(),clock=new THREE.Clock();let lastScr=0;
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(hero);
+function frame(){requestAnimationFrame(frame);if(!vis)return;
+ const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.05);
+ // camera
+ const tg=target(view),k=reduce?1:.045;
+ mouse.sx+=(mouse.x-mouse.sx)*.06;mouse.sy+=(mouse.y-mouse.sy)*.06;
+ const par=reduce?0:(view?.25:1);
+ const wantP=tg.p.clone();wantP.x+=mouse.sx*1.6*par;wantP.y-=mouse.sy*.6*par;
+ camP.lerp(wantP,k);camL.lerp(tg.l,k);
+ camera.position.copy(camP);camera.lookAt(camL);
+ // hover
+ let hit=null;
+ if(!view){ray.setFromCamera(pointerNDC,camera);const r=ray.intersectObjects([mon,nb,gh,li],true)[0];hit=r?rootOf(r.object):null;}
+ if(hit!==hovered){hovered=hit;renderer.domElement.style.cursor=hit?'pointer':'default';}
+ [mon,nb,gh,li].forEach(o=>{const s=o===hovered?1.06:1,b=o.userData.base||(o.userData.base=o.scale.x);o.scale.setScalar(o.scale.x+(b*s-o.scale.x)*.15);});
+ // animation
+ if(!reduce){
+  gh.rotation.y=.5+Math.sin(t*.8)*.12;li.rotation.y=-.3+Math.cos(t*.7)*.12;
+  gh.position.y=.45+Math.sin(t*1.3)*.03;li.position.y=.35+Math.cos(t*1.1)*.03;
+  steam.forEach((s,i)=>{const p=(t*.35+i/10)%1;s.position.set(Math.sin(p*6+i)*.05,.4+p*.7,Math.cos(p*5+i)*.05);s.material.opacity=.3*(1-p);});
+  const pa=dg.attributes.position;for(let i=0;i<N;i++){pa.array[i*3+1]+=.002;if(pa.array[i*3+1]>5)pa.array[i*3+1]=0;}pa.needsUpdate=true;
+  lampLight.intensity=1.1+Math.sin(t*3)*.02;
  }
-
- if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-  e.preventDefault();
-  goTo(current - 1);
- }
-
- if (e.key === 'Home') goTo(0);
- if (e.key === 'End') goTo(slides.length - 1);
-});
-
-// Mobile swipe navigation
-let startX = 0;
-
-document.addEventListener('touchstart', e => {
- startX = e.changedTouches[0].screenX;
-}, {passive:true});
-
-document.addEventListener('touchend', e => {
- let dx = e.changedTouches[0].screenX - startX;
-
- if (Math.abs(dx) > 60) {
-  goTo(current + (dx < 0 ? 1 : -1));
- }
-}, {passive:true});
-
-// Initialize portfolio
-goTo(0);
+ if(t-lastScr>.25){drawScreen(t);lastScr=t;}
+ // labels
+ const pts={projects:V(0,3.5,-.4),skills:V(3,.9,1.1),github:V(-3,1.4,.6),linkedin:V(-2.5,1.1,1.6)};
+ for(const id in tags){tmp.copy(pts[id]).project(camera);const b=tags[id];b.style.left=((tmp.x*.5+.5)*hero.clientWidth)+'px';b.style.top=((-tmp.y*.5+.5)*hero.clientHeight)+'px';}
+ renderer.render(scene,camera);
+}
+frame();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{drawScreen(0);cover.x.clearRect(0,0,1,1);});
+setTimeout(()=>document.getElementById('load').classList.add('gone'),600);
+})();
 </script>
-
 </body>
 </html>
